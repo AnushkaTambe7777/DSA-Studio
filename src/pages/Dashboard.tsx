@@ -1,11 +1,11 @@
-﻿import React, { useEffect, useMemo, useState } from "react";
+﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Binary, Boxes, Code2, Eye, Pause, Play, RotateCcw, StepForward } from "lucide-react";
-import { arrayLessons } from "../content/arrays/course";
-import { linkedListLessons } from "../content/linked-lists/course";
-import { stackLessons } from "../content/stacks/course";
-import { queueLessons } from "../content/queues/course";
+import { ArrowRight, ArrowUpRight, Binary, Boxes, Code2, Eye, Pause, Play, RotateCcw, Search, StepForward } from "lucide-react";
+import { arrayCourse, arrayLessons } from "../content/arrays/course";
+import { linkedListCourse, linkedListLessons } from "../content/linked-lists/course";
+import { stackCourse, stackLessons } from "../content/stacks/course";
+import { queueCourse, queueLessons } from "../content/queues/course";
 
 type LessonLike = { id: string; number: number; title: string };
 type Accent = "blue" | "green" | "orange";
@@ -212,6 +212,44 @@ const Dashboard: React.FC = () => {
     [],
   );
 
+  type SearchItem = { id: string; title: string; module: string; path: string; section: string };
+  const searchItems = useMemo<SearchItem[]>(() => {
+    const collect = (
+      course: { title: string; lessons: { id: string; title: string }[] }[],
+      module: string,
+      path: string,
+    ) => course.flatMap((sec) => sec.lessons.map((l) => ({ id: l.id, title: l.title, module, path, section: sec.title })));
+    return [
+      ...collect(arrayCourse, "Arrays", "/arrays"),
+      ...collect(linkedListCourse, "Linked Lists", "/linked-lists"),
+      ...collect(stackCourse, "Stacks", "/stacks"),
+      ...collect(queueCourse, "Queues", "/queues"),
+    ];
+  }, []);
+
+  const [algoQuery, setAlgoQuery] = useState("");
+  const [algoOpen, setAlgoOpen] = useState(false);
+  const algoWrapRef = useRef<HTMLDivElement>(null);
+
+  const filteredAlgos = useMemo(() => {
+    const q = algoQuery.trim().toLowerCase();
+    if (!q) return [];
+    return searchItems.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.module.toLowerCase().includes(q) ||
+        a.section.toLowerCase().includes(q),
+    );
+  }, [searchItems, algoQuery]);
+
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => {
+      if (algoWrapRef.current && !algoWrapRef.current.contains(e.target as Node)) setAlgoOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, []);
+
   const moduleStats = useMemo(() => {
     return modules.map((m) => {
       const completedSet = loadCompleted(m.storageKey);
@@ -271,6 +309,78 @@ const Dashboard: React.FC = () => {
             <div className="pointer-events-none absolute -inset-3 rounded-[28px] bg-gradient-to-r from-neon-blue/10 via-transparent to-neon-green/10 blur-xl" />
             <LinearSearchHero />
             <p className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-slate-500">Algorithms are visible before you enter a course</p>
+          </div>
+        </div>
+      </section>
+
+      {/* VISUALIZE LESSONS */}
+      <section className="panel relative overflow-hidden rounded-3xl p-5 sm:p-6">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-neon-blue/10 blur-3xl" />
+        <div className="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-neon-green/10 blur-3xl" />
+        <div className="relative">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-neon-green">Quick Visualize</p>
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">Jump straight into any lesson</h2>
+              <p className="subtle-text mt-1.5 max-w-2xl text-sm leading-6">Search across all modules — fundamentals, algorithms, and problem-solving patterns — and open any lesson directly.</p>
+            </div>
+            <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-400">{searchItems.length} lessons</span>
+          </div>
+
+          <div ref={algoWrapRef} className="relative mt-5 max-w-2xl">
+            <div className={`flex items-center gap-3 rounded-2xl border bg-dark-950/60 px-4 py-3 transition-colors ${algoOpen ? "border-neon-blue/40 shadow-[0_0_0_1px_rgba(56,189,248,0.15)]" : "border-white/10"}`}>
+              <Search size={18} className={algoOpen ? "text-neon-blue" : "text-slate-500"} />
+              <input
+                value={algoQuery}
+                onChange={(e) => { setAlgoQuery(e.target.value); setAlgoOpen(true); }}
+                onFocus={() => setAlgoOpen(true)}
+                placeholder="Search any lesson… (e.g. Binary Search, Two Pointers, BFS, Min Stack)"
+                className="w-full bg-transparent text-sm text-slate-100 placeholder:text-slate-500 outline-none"
+                aria-label="Search all lessons"
+              />
+              {algoQuery && (
+                <button type="button" onClick={() => { setAlgoQuery(""); setAlgoOpen(false); }} className="text-xs text-slate-400 hover:text-white">Clear</button>
+              )}
+            </div>
+
+            {algoOpen && algoQuery.trim() && (
+              <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-dark-900/95 shadow-[0_24px_60px_rgba(5,8,22,0.7)] backdrop-blur-xl">
+                {filteredAlgos.length > 0 ? (
+                  <ul className="max-h-80 overflow-auto py-2">
+                    {filteredAlgos.map((a) => (
+                      <li key={`${a.path}-${a.id}`}>
+                        <Link
+                          to={`${a.path}?lesson=${a.id}`}
+                          onClick={() => { setAlgoOpen(false); setAlgoQuery(""); }}
+                          className="group flex items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-white/5"
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium text-slate-100 group-hover:text-white">{a.title}</p>
+                            <p className="truncate text-[11px] text-slate-500">{a.module} · {a.section.replace(/Section [A-E] — /, "").replace(/Section [A-E] �?" /, "")}</p>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${a.module === "Arrays" ? "border-neon-blue/30 bg-neon-blue/10 text-neon-blue" : a.module === "Linked Lists" ? "border-neon-green/30 bg-neon-green/10 text-neon-green" : a.module === "Stacks" ? "border-neon-orange/30 bg-neon-orange/10 text-neon-orange" : "border-neon-blue/30 bg-neon-blue/10 text-cyan-300"}`}>{a.module}</span>
+                            <ArrowRight size={14} className="text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neon-blue" />
+                          </div>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="px-4 py-5 text-sm text-slate-400">
+                    No matching lesson found. Try <span className="text-slate-200">Two Pointers</span>, <span className="text-slate-200">Binary Search</span>, <span className="text-slate-200">Min Stack</span>, or <span className="text-slate-200">BFS</span>.
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {["Two Pointers", "Binary Search", "Merge Sort", "Kadane's Algorithm", "Min Stack", "Graph BFS", "Cycle Detection"].map((name) => (
+              <button key={name} type="button" onClick={() => { setAlgoQuery(name); setAlgoOpen(true); }} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-neon-blue/30 hover:text-white">
+                {name}
+              </button>
+            ))}
           </div>
         </div>
       </section>
