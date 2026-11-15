@@ -1,6 +1,7 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildBasicOpsSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
 
@@ -17,14 +18,13 @@ const opsCards = (items: { title: string; body: string; tone?: string }[]) => (
 
 export const BasicOperationsLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Costs', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Stack Operations"
         description="Watch push and pop operations execute step by step. See TOP move and size change."
         note="Push adds to TOP; Pop removes from TOP. Overflow when full, underflow when empty."
         accent="green"
-        initialValue={25}
-        initialPosition={1}
-        buildSteps={( _values, options) => [{ nodes: [{ id: 'n0', value: options.value, address: '0x1000', state: 'active', pointers: [] }], listType: 'singly' as const, message: 'Push operation visualization' }]}
+        inputKind="none"
+        buildSteps={buildBasicOpsSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Operations" title="Basic Stack Operations" />

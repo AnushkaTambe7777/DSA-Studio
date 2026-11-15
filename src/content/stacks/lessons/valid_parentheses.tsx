@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildValidParenthesesSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const ValidParenthesesLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Valid Parentheses"
         description="Validate that a parentheses string is properly nested. Supports (), {}, []. Every closing bracket must match the most recent unmatched opening bracket."
         note="Process left-to-right. Use a stack. When a closing bracket arrives, pop and check it matches the opening bracket."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="expression"
+        initialInput="()[]{}"
+        inputLabel="Expression"
+        buildSteps={buildValidParenthesesSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Valid" title="Valid Parentheses" />

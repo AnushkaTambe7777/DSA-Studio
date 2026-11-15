@@ -1,19 +1,19 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildBasicOpsSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
 
 export const FullImplementationLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Complete Stack Implementation"
         description="Full stack structure with all operations. See push, pop, peek, and size in one view."
         note="This implementation shows both array-based and linked-list-based approaches side by side."
         accent="green"
-        initialValue={25}
-        initialPosition={1}
-        buildSteps={( _values, options) => [{ nodes: [{ id: 'arr', value: 'Array Stack', address: '0x1000', state: 'active', pointers: ['TOP'] }], listType: 'singly' as const, message: 'Array stack visualization' }, { nodes: [{ id: 'new', value: options.value, address: '0x' + (0x1000 + 4).toString(16).toUpperCase(), state: 'active', pointers: ['NEW'] }], listType: 'singly' as const, message: 'Push onto array stack. TOP advances.' }]}
+        inputKind="none"
+        buildSteps={buildBasicOpsSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Implementation" title="Complete Stack Implementation" />

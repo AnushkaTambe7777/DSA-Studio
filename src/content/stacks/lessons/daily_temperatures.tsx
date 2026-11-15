@@ -1,17 +1,21 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildDailyTemperaturesSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
 
 export const DailyTemperaturesLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Daily Temperatures"
         description="Given a list of daily temperatures, return how many days until a warmer temperature. Maintain a monotonic decreasing stack of indices."
         note="For each temperature, pop all cooler days from the stack. The warmer day's index minus the cooled day's index is the answer."
         accent="orange"
-        buildSteps={( _values, options) => [{ nodes: [{ id: 'n0', value: options.value, address: '0x1000', state: 'active', pointers: [] }], listType: 'singly' as const, message: 'Daily temperatures visualization' }]}
+        inputKind="array"
+        initialInput="73, 74, 75, 71, 69, 72, 76, 73"
+        inputLabel="Temperatures"
+        buildSteps={buildDailyTemperaturesSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Daily Temperatures" title="Daily Temperatures" />

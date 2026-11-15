@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildLargestRectangleSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const LargestRectangleLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Largest Rectangle in Histogram"
         description="Given an array of bar heights, find the largest rectangle that can be formed within the histogram. Use a monotonic increasing stack."
         note="For each bar, pop bars from the stack that are taller than the current bar. The popped bar's rectangle height is its height, and width extends from the new stack top to the current index."
-        accent="orange"
-      buildSteps={buildSteps}
+        accent="orange"
+        inputKind="heights"
+        initialInput="2, 1, 5, 6, 2, 3"
+        inputLabel="Heights"
+        buildSteps={buildLargestRectangleSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Largest Rectangle" title="Largest Rectangle in Histogram" />

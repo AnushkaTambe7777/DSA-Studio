@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildPostfixEvalSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const PostfixEvaluationLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Postfix Expression Evaluation"
         description="Evaluate a postfix (RPN) expression. Operands push onto the stack. When an operator arrives, pop two operands, apply the operator, and push the result."
         note="Process left-to-right. For each token: if operand, push. If operator, pop two, compute, push result. Final result is the last value on stack."
         accent="green"
-      buildSteps={buildSteps}
+        inputKind="postfix"
+        initialInput="23*54*+"
+        inputLabel="Postfix expression"
+        buildSteps={buildPostfixEvalSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Evaluation" title="Postfix Expression Evaluation" />

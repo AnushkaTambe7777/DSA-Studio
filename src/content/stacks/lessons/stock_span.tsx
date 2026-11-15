@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildStockSpanSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const StockSpanLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Stock Span Problem"
         description="For each day's stock price, count how many consecutive days before had a price ≤ current. A monotonic decreasing stack maintains candidate spans."
         note="Each element pushes to stack. When a higher price arrives, pop and calculate spans. The span is the distance from the current day to the day after the popped element."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="array"
+        initialInput="100, 80, 60, 70, 60, 75, 85"
+        inputLabel="Prices"
+        buildSteps={buildStockSpanSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Stock Span" title="Stock Span Problem" />

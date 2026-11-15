@@ -1,19 +1,21 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildImplementArraySteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
 
 export const ImplementArraysLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Array-Based Stack"
         description="Fixed-capacity stack using a plain array with a TOP index. Visualize push/pop with overflow detection."
         note="Capacity is set at initialization. Push beyond capacity triggers overflow. Pop from empty triggers underflow."
         accent="orange"
-        initialValue={25}
-        initialPosition={1}
-        buildSteps={(_values, options) => [{ nodes: [{ id: 'n0', value: options.value, address: '0x1000', state: 'active', pointers: ['TOP'] }], listType: 'singly' as const, message: 'Array-based stack: push/pop uses TOP index.' }]}
+        inputKind="array"
+        initialInput="10, 20, 30, 40"
+        inputLabel="Values"
+        buildSteps={buildImplementArraySteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Implementation" title="Implementing Stack Using Arrays" />

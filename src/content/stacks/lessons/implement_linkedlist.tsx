@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildImplementLinkedSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const ImplementLinkedListLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Linked List-Based Stack"
         description="Dynamic stack using linked list nodes. No fixed capacity. Each push creates a new node."
         note="Every push allocates a new node that becomes the new TOP. Pop removes the TOP node and returns its memory to the system."
         accent="green"
-      buildSteps={buildSteps}
+        inputKind="array"
+        initialInput="10, 20, 30"
+        inputLabel="Values"
+        buildSteps={buildImplementLinkedSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Implementation" title="Implementing Stack Using Linked Lists" />

@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildNextGreaterSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const MonotonicStackLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Monotonic Stack"
         description="A stack that maintains elements in a specific monotonic order (increasing or decreasing). Used to solve Next Greater/Smaller, Stock Span, and Daily Temperatures problems efficiently in a single pass."
         note="Monotonic decreasing stack: each new element pops all smaller elements. Monotonic increasing stack: each new element pops all larger elements. The stack invariant is maintained throughout."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="array"
+        initialInput="4, 5, 2, 10"
+        inputLabel="Array"
+        buildSteps={buildNextGreaterSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Monotonic" title="Monotonic Stack" />

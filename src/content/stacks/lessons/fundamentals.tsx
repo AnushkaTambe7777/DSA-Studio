@@ -1,27 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildIntroSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
 
 export const IntroductionLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Concept', 'Code']}>
-    <LinkedListVizPlayer
-      title="Stack Introduction"
-      description="A stack is a LIFO (Last In, First Out) data structure. Elements enter and leave only from the TOP."
-      note="Think of a stack of plates - you add to the top and take from the top."
-      accent="blue"
-      buildSteps={() => [
-        {
-          nodes: [
-            { id: 'n0', value: 'Stack', address: '0x1000', state: 'default', pointers: ['TOP'] },
-          ],
-          listType: 'singly' as const,
-          message: 'A stack is a linear data structure that follows LIFO (Last In, First Out). The operation pointer is TOP.',
-          stats: [{ label: 'operations', value: 0 }],
-        },
-      ]}
-    />
+    <StackVizPlayer
+        title="Stack Introduction"
+        description="A stack is a LIFO (Last In, First Out) data structure. Elements enter and leave only from the TOP."
+        note="Think of a stack of plates - you add to the top and take from the top."
+        accent="blue"
+        inputKind="array"
+        initialInput="10, 20, 30, 40"
+        inputLabel="Values"
+        buildSteps={buildIntroSteps}
+      />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Concept" title="What is a stack?" />
       <p className="subtle-text mt-2 text-sm leading-7">

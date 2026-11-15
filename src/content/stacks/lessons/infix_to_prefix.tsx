@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildInfixToPrefixSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const InfixToPrefixLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Infix to Prefix Conversion"
         description="Convert an infix expression to prefix (Polish notation). The operator stack holds operators while operands are gathered from right to left."
         note="Reverse the expression, then process as infix-to-postfix but push operators to output and operands to stack. Reverse the final output."
         accent="orange"
-      buildSteps={buildSteps}
+        inputKind="expression"
+        initialInput="A+B*(C-D)"
+        inputLabel="Infix expression"
+        buildSteps={buildInfixToPrefixSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Conversion" title="Infix to Prefix" />

@@ -60,4 +60,10 @@ export interface VizStep {
   found?: boolean;
   done?: boolean;
   stats?: VizStat[];
+  // Stack visualization fields
+  stack?: (number | string)[];
+  stackStates?: CellState[];
+  stackCapacity?: number;
+  inputSummary?: string;
+  operation?: string;
 }

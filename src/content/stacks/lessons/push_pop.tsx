@@ -1,6 +1,7 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildPushPopSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
 
@@ -17,14 +18,15 @@ const opsCards = (items: { title: string; body: string; tone?: string }[]) => (
 
 export const PushPopLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Push and Pop — Detailed Execution"
         description="Step-by-step visualization of push and pop. See TOP move, size change, and overflow/underflow conditions."
         note="Each step shows the exact state: elements, TOP position, size, and operation message."
         accent="blue"
-        initialValue={25}
-        initialPosition={1}
-        buildSteps={(_values, options) => [{ nodes: [{ id: 'n0', value: options.value, address: '0x1000', state: 'active', pointers: ['TOP'] }], listType: 'singly' as const, message: 'Push: add element at TOP. Pop: remove element from TOP.' }]}
+        inputKind="array"
+        initialInput="10, 20, 30"
+        inputLabel="Values"
+        buildSteps={buildPushPopSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Push/Pop" title="Push and Pop — Detailed Execution" />

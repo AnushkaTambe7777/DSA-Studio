@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildIntroSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const StackTypesLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Traits', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Stack Implementations"
         description="Compare array-based and linked-list-based stacks. Dynamic vs fixed capacity."
         note="Array stacks have fixed capacity (or need resize). Linked stacks grow dynamically. Both support the same core operations."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="array"
+        initialInput="10, 20, 30"
+        inputLabel="Values"
+        buildSteps={buildIntroSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Types" title="Types and Implementations" />

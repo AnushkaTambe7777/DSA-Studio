@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildNextSmallerSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const NextSmallerLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Next Smaller Element"
         description="For each element in the array, find the first smaller element to its right using a monotonic increasing stack."
         note="Maintain a stack of indices with increasing values. When a smaller element arrives, it resolves all larger elements in the stack."
         accent="orange"
-      buildSteps={buildSteps}
+        inputKind="array"
+        initialInput="4, 5, 2, 10"
+        inputLabel="Array"
+        buildSteps={buildNextSmallerSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Next Smaller" title="Next Smaller Element" />

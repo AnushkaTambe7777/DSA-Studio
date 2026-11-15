@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildMinStackSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const MinStackLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Min Stack"
         description="A stack that supports push, pop, top, and retrieving the minimum element in O(1) time. Each element in the main stack has a corresponding minimum tracker."
         note="Push: push value onto main stack and min(stack, newValue) onto min-stack. Pop: pop from both. Top: return top of main stack. GetMin: return top of min-stack."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="operations"
+        initialInput="push 5, push 2, getMin, pop, getMin"
+        inputLabel="Operations"
+        buildSteps={buildMinStackSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Min Stack" title="Min Stack" />

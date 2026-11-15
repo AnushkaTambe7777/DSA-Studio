@@ -1,26 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildTraversalSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
-import type { VizStep } from '../../../lib/viz/types';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
-
-const buildSteps = (values: number[]): VizStep[] =>
-  values.map((v, i) => ({
-    nodes: values.map((val, idx) => ({ value: val, id: String(idx), state: idx === i ? 'active' : idx < i ? 'visited' : 'default' })),
-    listType: 'singly' as const,
-    message: `Visit element ${v} from TOP to BOTTOM`,
-  }));
 
 export const TraversalLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-    <LinkedListVizPlayer
-      title="Stack Traversal"
-      description="Walk through the stack from TOP to BOTTOM. See every element. Peek at the TOP without removing."
-      note="Traversal visits each element from TOP down to the bottom element. No index arithmetic needed - follow the chain."
-      accent="orange"
-      buildSteps={buildSteps}
-    />
+    <StackVizPlayer
+        title="Stack Traversal"
+        description="Walk through the stack from TOP to BOTTOM. See every element. Peek at the TOP without removing."
+        note="Traversal visits each element from TOP down to the bottom element. No index arithmetic needed - follow the chain."
+        accent="orange"
+        inputKind="array"
+        initialInput="10, 20, 30, 40"
+        inputLabel="Values"
+        buildSteps={buildTraversalSteps}
+      />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Traversal" title="Stack Traversal and Display" />
       <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

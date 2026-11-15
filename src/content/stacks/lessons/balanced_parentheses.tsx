@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildBalancedSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const BalancedParenthesesLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Balanced Parentheses"
         description="Check if a parentheses string is balanced using a stack. Every opening bracket gets a matching closing bracket."
         note="Process each character left-to-right. Push opening brackets. Pop and match when a closing bracket arrives."
         accent="blue"
-      buildSteps={buildSteps}
+        inputKind="expression"
+        initialInput="{[()]}"
+        inputLabel="Expression"
+        buildSteps={buildBalancedSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Balanced" title="Balanced Parentheses" />

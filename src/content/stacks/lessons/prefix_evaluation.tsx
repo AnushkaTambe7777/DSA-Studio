@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildPrefixEvalSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const PrefixEvaluationLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Prefix Expression Evaluation"
         description="Evaluate a prefix expression (Polish notation). Right-to-left scan. Push operands. When operator arrives, pop two operands, apply, and push result."
         note="Scan right-to-left. Operands push. Operator pops two, computes, pushes result. Final result on stack."
         accent="orange"
-      buildSteps={buildSteps}
+        inputKind="expression"
+        initialInput="+ 2 3"
+        inputLabel="Prefix expression"
+        buildSteps={buildPrefixEvalSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Evaluation" title="Prefix Expression Evaluation" />

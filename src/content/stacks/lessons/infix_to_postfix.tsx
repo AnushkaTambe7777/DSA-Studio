@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildInfixToPostfixSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const InfixToPostfixLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Infix to Postfix Conversion"
         description="Convert an infix expression (A + B) to postfix (A B +). The operator stack holds operators until their precedence is satisfied."
         note="Scan left-to-right. Push operands to output. For operators: pop higher-precedence operators to output, then push current operator."
         accent="orange"
-      buildSteps={buildSteps}
+        inputKind="expression"
+        initialInput="A+B*(C-D)"
+        inputLabel="Infix expression"
+        buildSteps={buildInfixToPostfixSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Conversion" title="Infix to Postfix" />

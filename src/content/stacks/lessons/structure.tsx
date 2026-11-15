@@ -1,16 +1,20 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildIntroSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { SectionHeading, PropertyChips } from '../../../components/lesson/LessonUI';
 
 export const StackStructureLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Stack Structure"
         description="Array-based stack with TOP index. Visualize how push/pop changes the stack state."
         accent="orange"
-        buildSteps={(values, _options) => [{ nodes: [{ id: 'n0', value: values[0], address: '0x1000', state: 'active', pointers: ['TOP'] }], listType: 'singly' as const, message: 'Traversal visualization' }]}
+        inputKind="array"
+        initialInput="10, 20, 30"
+        inputLabel="Values"
+        buildSteps={buildIntroSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Memory" title="Stack Structure and Memory Representation" />

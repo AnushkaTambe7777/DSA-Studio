@@ -3,6 +3,7 @@ import { IntroductionLesson } from './lessons/fundamentals';
 import { StackStructureLesson } from './lessons/structure';
 import { StackTypesLesson } from './lessons/types';
 import { BasicOperationsLesson } from './lessons/basic';
+import { ComplexityLesson } from './lessons/complexity';
 import { ImplementArraysLesson } from './lessons/implement_arrays';
 import { ImplementLinkedListLesson } from './lessons/implement_linkedlist';
 import { PushPopLesson } from './lessons/push_pop';
@@ -85,7 +86,16 @@ export const stackCourse: StackCourseSection[] = [
         duration: '9 min',
         component: BasicOperationsLesson,
       },
-      ],
+      {
+        id: 'complexity',
+        number: 5,
+        title: 'Time and Space Complexity',
+        summary: 'Why stack operations are O(1), and where linear costs appear.',
+        level: 'Beginner',
+        duration: '6 min',
+        component: ComplexityLesson,
+      },
+    ],
   },
   {
     id: 'implementation',

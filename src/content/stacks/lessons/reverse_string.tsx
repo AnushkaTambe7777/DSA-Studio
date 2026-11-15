@@ -1,23 +1,22 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildReverseStringSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
-import type { VizStep } from '../../../lib/viz/types';
 
-
-const buildSteps = (): VizStep[] => [
-  { nodes: [{ value: 10, id: '0', state: 'visited' as const }, { value: 20, id: '1', state: 'active' as const }], listType: 'singly' as const, message: 'Step' },
-];
 
 export const ReverseStringLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Reverse a String Using Stack"
         description="Reverse any string using stack push/pop. Demonstrates LIFO behavior for character rearrangement."
         note="Push all characters onto stack. Then pop each one — they come out in reverse order."
         accent="green"
-      buildSteps={buildSteps}
+        inputKind="string"
+        initialInput="hello"
+        inputLabel="String"
+        buildSteps={buildReverseStringSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Reverse" title="Reverse a String Using Stack" />

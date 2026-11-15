@@ -1,17 +1,21 @@
 import React from 'react';
 import AutoSlideDeck from '../../../components/lesson/slides/AutoSlideDeck';
-import LinkedListVizPlayer from '../../../components/viz/LinkedListVizPlayer';
+import StackVizPlayer from '../../../components/viz/StackVizPlayer';
+import { buildIntroSteps } from '../../../lib/viz/stacks';
 import CodeTabs from '../../../components/CodeTabs';
 import { PropertyChips, SectionHeading } from '../../../components/lesson/LessonUI';
 
 export const RecursionAndBacktrackingLesson: React.FC = () => (
   <AutoSlideDeck labels={['Visualize', 'Mechanics', 'Code']}>
-<LinkedListVizPlayer
+<StackVizPlayer
         title="Recursion & Backtracking Call Stack"
         description="Recursive function calls use the call stack. Each call pushes a frame; returns pop frames. Backtracking explores choices and undoes to try alternatives."
         note="Every recursive call adds a stack frame with its local variables and return address. Base case stops recursion. Backtracking explores, then undo to try alternatives."
         accent="blue"
-        buildSteps={() => [{ nodes: [{ id: 'n0', value: 'Call Stack', address: '0x1000', state: 'active', pointers: ['TOP'] }], listType: 'singly' as const, message: 'Recursion uses the call stack.' }]}
+        inputKind="array"
+        initialInput="1, 2, 3"
+        inputLabel="Call frames"
+        buildSteps={buildIntroSteps}
       />
     <section className="panel rounded-3xl p-5">
       <SectionHeading kicker="Recursion" title="Recursion & Backtracking Call Stack" />
