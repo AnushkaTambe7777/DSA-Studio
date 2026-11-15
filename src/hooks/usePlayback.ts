@@ -34,6 +34,8 @@ export function usePlayback(total: number, speed: number) {
     setRawIndex(0);
   }, []);
 
+  const pause = useCallback(() => setPlaying(false), []);
+
   const toggle = useCallback(() => {
     if (playing) {
       setPlaying(false);
@@ -60,6 +62,7 @@ export function usePlayback(total: number, speed: number) {
     next,
     previous,
     reset,
+    pause,
     toggle,
     goTo,
   };

@@ -17,7 +17,12 @@ function linearSearch(array: number[], target: number): VizStep[] {
     steps.push({ array: [...array], states, comparisons, target, ...extra, message });
   };
 
-  push(`Start linear search for ${target}. Scan from index 0 to ${array.length - 1}.`, filledStates(array.length));
+  push(`Start linear search for ${target}. Scan from index 0 to ${array.length - 1}.`, filledStates(array.length), {
+    stats: [
+      { label: 'target', value: target },
+      { label: 'array length', value: array.length },
+    ],
+  });
 
   for (let index = 0; index < array.length; index += 1) {
     comparisons += 1;

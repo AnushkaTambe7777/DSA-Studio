@@ -44,9 +44,11 @@ interface ArrayCanvasProps {
   states?: CellState[];
   pointers?: VizPointer[];
   aux?: AuxArray[];
+  size?: 'default' | 'detail';
 }
 
-const ArrayCanvas: React.FC<ArrayCanvasProps> = ({ array, states, pointers = [], aux = [] }) => {
+const ArrayCanvas: React.FC<ArrayCanvasProps> = ({ array, states, pointers = [], aux = [], size = 'default' }) => {
+  const isDetail = size === 'detail';
   if (array.length === 0) {
     return (
       <div className="panel-muted rounded-2xl px-5 py-8 text-center text-sm text-slate-400">
@@ -92,17 +94,25 @@ const ArrayCanvas: React.FC<ArrayCanvasProps> = ({ array, states, pointers = [],
                 <motion.div
                   layout
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  className={`relative flex h-16 w-14 items-center justify-center overflow-hidden rounded-xl border transition-colors duration-200 ${cellStyles[state]}`}
+                  className={`relative flex items-center justify-center overflow-hidden rounded-xl border transition-colors duration-200 ${
+                    isDetail ? 'h-20 w-16 rounded-2xl' : 'h-16 w-14'
+                  } ${cellStyles[state]}`}
                   title={`index ${index}, value ${value}`}
                 >
                   <div
                     className={`absolute inset-x-0 bottom-0 transition-all duration-300 ${barStyles[state]}`}
                     style={{ height: `${ratio * 100}%` }}
                   />
-                  <span className="relative z-10 font-mono text-base font-semibold">{value}</span>
+                  <span className={`relative z-10 font-mono font-semibold ${isDetail ? 'text-xl' : 'text-base'}`}>
+                    {value}
+                  </span>
                 </motion.div>
 
-                <span className="text-[10px] font-medium uppercase tracking-widest text-slate-500">
+                <span
+                  className={`font-medium uppercase tracking-widest text-slate-500 ${
+                    isDetail ? 'text-[11px]' : 'text-[10px]'
+                  }`}
+                >
                   [{index}]
                 </span>
               </div>

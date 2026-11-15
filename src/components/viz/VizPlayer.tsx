@@ -1,9 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Maximize2 } from 'lucide-react';
 import { formatArrayInput, parseArrayInput, randomArray, randomSortedArray } from '../../lib/viz/helpers';
 import type { VizStep } from '../../lib/viz/types';
 import { usePlayback } from '../../hooks/usePlayback';
 import ArrayCanvas from './ArrayCanvas';
+import DetailedVizOverlay from './DetailedVizOverlay';
 import Transport from './Transport';
 
 const accentText = {
@@ -51,6 +53,7 @@ const VizPlayer: React.FC<VizPlayerProps> = ({
   const [draftArray, setDraftArray] = useState<string>(formatArrayInput(initialArray));
   const [draftTarget, setDraftTarget] = useState<string>(String(initialTarget));
   const [speed, setSpeed] = useState(3);
+  const [detailOpen, setDetailOpen] = useState(false);
 
   const preparedArray = useMemo(
     () => (sortInput ? [...array].sort((left, right) => left - right) : array),
@@ -101,6 +104,11 @@ const VizPlayer: React.FC<VizPlayerProps> = ({
     playback.reset();
   };
 
+  const openDetailed = () => {
+    playback.pause();
+    setDetailOpen(true);
+  };
+
   return (
     <section className="panel rounded-3xl p-4 lg:p-5">
       <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
@@ -114,12 +122,23 @@ const VizPlayer: React.FC<VizPlayerProps> = ({
           )}
         </div>
 
-        {showTarget && (
-          <div className="panel-muted rounded-2xl px-3 py-2">
-            <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">{targetLabel}</p>
-            <p className="mt-0.5 font-mono text-lg font-semibold text-neon-orange">{target}</p>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {showTarget && (
+            <div className="panel-muted rounded-2xl px-3 py-2">
+              <p className="text-[10px] uppercase tracking-[0.25em] text-slate-500">{targetLabel}</p>
+              <p className="mt-0.5 font-mono text-lg font-semibold text-neon-orange">{target}</p>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={openDetailed}
+            className="control-button flex items-center gap-2 rounded-2xl border-neon-blue/35 px-4 py-2.5 text-sm font-semibold text-white"
+            aria-label={`Visualize ${title} in detail`}
+          >
+            <Maximize2 size={16} className="text-neon-blue" />
+            Visualize in Detail
+          </button>
+        </div>
       </div>
 
       <div className="mt-3 grid gap-3 rounded-2xl border border-white/8 bg-dark-950/40 p-3 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -256,6 +275,21 @@ const VizPlayer: React.FC<VizPlayerProps> = ({
           onSpeedChange={setSpeed}
         />
       </div>
+
+      {detailOpen && (
+        <DetailedVizOverlay
+          title={title}
+          description={description}
+          steps={steps}
+          startIndex={playback.index}
+          speed={speed}
+          accent={accent}
+          targetLabel={targetLabel}
+          note={note}
+          onSpeedChange={setSpeed}
+          onClose={() => setDetailOpen(false)}
+        />
+      )}
     </section>
   );
 };

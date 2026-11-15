@@ -24,7 +24,16 @@ export function buildPatternSteps(kind: PatternKind, input: number[], parameter:
       });
     };
 
-    emit(`The array is sorted so the two-pointer technique can work. Look for a pair that adds up to ${target}.`, filledStates(array.length));
+    emit(`The array is sorted so the two-pointer technique can work. Look for a pair that adds up to ${target}.`, filledStates(array.length), {
+      stats: [
+        { label: 'target', value: target },
+        { label: 'array length', value: array.length },
+      ],
+      pointers: [
+        { index: left, label: 'left', tone: 'blue' },
+        { index: right, label: 'right', tone: 'green' },
+      ],
+    });
 
     while (left < right) {
       const sum = array[left] + array[right];
@@ -195,7 +204,12 @@ export function buildPatternSteps(kind: PatternKind, input: number[], parameter:
       steps.push({ array: [...array], states, comparisons, aux: aux(), ...extra, message });
     };
 
-    emit(`Count how many times each value appears. The map starts empty.`, filledStates(array.length));
+    emit(`Count how many times each value appears. The map starts empty.`, filledStates(array.length), {
+      stats: [
+        { label: 'array length', value: array.length },
+        { label: 'unique values', value: 0 },
+      ],
+    });
 
     for (let index = 0; index < array.length; index += 1) {
       const value = array[index];
