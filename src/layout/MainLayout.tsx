@@ -5,6 +5,7 @@ const navItems = [
   { to: '/', label: 'Dashboard' },
   { to: '/arrays', label: 'Arrays' },
   { to: '/linked-lists', label: 'Linked Lists' },
+  { to: '/stacks', label: 'Stacks' },
 ];
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {

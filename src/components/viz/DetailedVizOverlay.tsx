@@ -644,7 +644,7 @@ const DetailedVizOverlay: React.FC<DetailedVizOverlayProps> = ({
                         </div>
 
                         <div className="min-w-0 space-y-1.5">
-                          <IterationArray array={item.array} states={item.states} pointers={item.pointers} />
+                          <IterationArray array={item.array ?? []} states={item.states} pointers={item.pointers} />
 
                           {item.aux && item.aux.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 border-t border-white/5 pt-1.5">

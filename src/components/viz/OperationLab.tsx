@@ -176,7 +176,7 @@ const OperationLab: React.FC<OperationLabProps> = ({ initialArray = [14, 9, 27, 
       </div>
 
       <div className="mt-5">
-        <ArrayCanvas array={step.array} states={step.states} pointers={step.pointers} />
+        <ArrayCanvas array={step.array ?? []} states={step.states} pointers={step.pointers} />
       </div>
 
       <div className="mt-5">

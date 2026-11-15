@@ -246,7 +246,7 @@ const VizPlayer: React.FC<VizPlayerProps> = ({
 
       <div className="mt-3">
         <ArrayCanvas
-          array={step.array}
+          array={step.array ?? []}
           states={step.states}
           pointers={step.pointers}
           aux={step.aux}

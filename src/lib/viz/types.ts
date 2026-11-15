@@ -30,15 +30,33 @@ export interface VizStat {
   value: string | number;
 }
 
+export interface LLNode {
+  id: string;
+  value: number | string;
+  address?: string;
+  nextAddress?: string | null;
+  prevAddress?: string | null;
+  state?: CellState;
+  pointers?: string[];
+  highlightPointer?: string;
+  isHead?: boolean;
+  isTail?: boolean;
+  isNew?: boolean;
+  isDeleted?: boolean;
+  isCycleEntry?: boolean;
+}
+
 export interface VizStep {
-  array: number[];
-  states: CellState[];
+  array?: number[];
+  states?: CellState[];
+  nodes?: LLNode[];
+  listType?: 'singly' | 'doubly' | 'circular';
   message: string;
   pointers?: VizPointer[];
   aux?: AuxArray[];
   comparisons?: number;
   swaps?: number;
-  target?: number;
+  target?: number | string;
   found?: boolean;
   done?: boolean;
   stats?: VizStat[];

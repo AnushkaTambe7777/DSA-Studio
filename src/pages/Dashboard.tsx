@@ -20,11 +20,11 @@ const topics = [
   },
   {
     name: 'Stacks',
-    path: '/#',
+    path: '/stacks',
     desc: 'Push and pop operations with LIFO behavior.',
     accent: 'text-neon-orange',
     badge: 'Next',
-    available: false,
+    available: true,
   },
   {
     name: 'Queues',
