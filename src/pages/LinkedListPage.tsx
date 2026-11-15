@@ -103,6 +103,7 @@ const LinkedListPage: React.FC = () => {
     collapsedSections,
     completedCount,
     progressPercent,
+    title: 'Linked List Syllabus',
     onToggleSection: toggleSection,
     onSelectLesson: selectLesson,
     onClose: () => setSidebarOpen(false),

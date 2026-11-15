@@ -103,6 +103,7 @@ const StacksPage: React.FC = () => {
     collapsedSections,
     completedCount,
     progressPercent,
+    title: 'Stack Syllabus',
     onToggleSection: toggleSection,
     onSelectLesson: selectLesson,
     onClose: () => setSidebarOpen(false),

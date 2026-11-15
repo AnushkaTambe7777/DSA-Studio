@@ -12,6 +12,22 @@ export type CellState =
   | 'key'
   | 'visited';
 
+export type QueueKind = 'linear' | 'circular' | 'linked' | 'deque' | 'priority';
+
+export interface QueueNode {
+  value: number | string;
+  state?: CellState;
+  label?: string;
+  priority?: number | string;
+}
+
+export interface VizCell {
+  row: number;
+  col: number;
+  label?: string;
+  state?: CellState;
+}
+
 export type PointerTone = 'blue' | 'green' | 'orange' | 'red';
 
 export interface VizPointer {
@@ -66,4 +82,17 @@ export interface VizStep {
   stackCapacity?: number;
   inputSummary?: string;
   operation?: string;
+  // Queue visualization fields
+  queue?: QueueNode[];
+  queueKind?: QueueKind;
+  queueCapacity?: number;
+  frontIndex?: number | null;
+  rearIndex?: number | null;
+  dequeMode?: 'both' | 'input-restricted' | 'output-restricted';
+  grid?: (number | string)[][];
+  gridStates?: CellState[][];
+  highlightCells?: VizCell[];
+  treeLevels?: QueueNode[][];
+  output?: string | number | (string | number)[];
+  codeLine?: number;
 }

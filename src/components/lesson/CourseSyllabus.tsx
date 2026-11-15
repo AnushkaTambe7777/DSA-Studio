@@ -1,15 +1,27 @@
 import React from 'react';
 import { ChevronLeft } from 'lucide-react';
-import type { CourseSection, LessonMeta } from '../../content/arrays/course';
+
+interface SyllabusLesson {
+  id: string;
+  number: number;
+  title: string;
+}
+
+interface SyllabusSection {
+  id: string;
+  title: string;
+  lessons: SyllabusLesson[];
+}
 
 interface CourseSyllabusProps {
-  course: CourseSection[];
-  lessons: LessonMeta[];
+  course: SyllabusSection[];
+  lessons: SyllabusLesson[];
   currentLessonId: string;
   completed: Set<string>;
   collapsedSections: Set<string>;
   completedCount: number;
   progressPercent: number;
+  title?: string;
   onToggleSection: (id: string) => void;
   onSelectLesson: (id: string) => void;
   onClose: () => void;
@@ -23,6 +35,7 @@ const CourseSyllabus: React.FC<CourseSyllabusProps> = ({
   collapsedSections,
   completedCount,
   progressPercent,
+  title = 'Course Syllabus',
   onToggleSection,
   onSelectLesson,
   onClose,
@@ -30,8 +43,8 @@ const CourseSyllabus: React.FC<CourseSyllabusProps> = ({
   <div className="panel flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden rounded-3xl">
     <div className="flex items-start justify-between gap-3 border-b border-white/8 p-4">
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-neon-green">Array Tutorial</p>
-        <h3 className="mt-1 text-lg font-semibold text-white">Course Syllabus</h3>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-neon-green">Course</p>
+        <h3 className="mt-1 text-lg font-semibold text-white">{title}</h3>
       </div>
       <div className="flex items-center gap-1.5">
         <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[10px] text-slate-300">

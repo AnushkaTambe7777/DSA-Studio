@@ -254,6 +254,15 @@ body {
   background: rgba(56, 189, 248, 0.4);
 }
 
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-float {
+  animation: hero-float 8s ease-in-out infinite;
+}
+
 @media (max-height: 980px) {
   .slide-shell .viz-legend,
   .slide-shell .viz-note {

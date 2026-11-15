@@ -98,6 +98,7 @@ const ArrayPage: React.FC = () => {
     collapsedSections,
     completedCount,
     progressPercent,
+    title: 'Array Syllabus',
     onToggleSection: toggleSection,
     onSelectLesson: selectLesson,
     onClose: () => setSidebarOpen(false),
