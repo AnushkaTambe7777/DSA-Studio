@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronRight, Menu } from 'lucide-react';
 import CourseSyllabus from '../components/lesson/CourseSyllabus';
+import ReturnHomeButton from '../components/lesson/ReturnHomeButton';
 import { LessonNavProvider } from '../components/lesson/slides/LessonNavContext';
 import {
   queueCourse,
@@ -161,17 +162,20 @@ const QueuesPage: React.FC = () => {
               <span className="text-slate-600">/</span>
               <span className="text-slate-400">Lesson {lesson.number} of {queueLessons.length}</span>
             </div>
-            {!isDesktop && (
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(true)}
-                className="control-button flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] text-slate-200"
-                aria-label="Open course syllabus"
-              >
-                <Menu size={14} />
-                Syllabus
-              </button>
-            )}
+            <div className="flex shrink-0 items-center gap-2">
+              <ReturnHomeButton />
+              {!isDesktop && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  className="control-button flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] text-slate-200"
+                  aria-label="Open course syllabus"
+                >
+                  <Menu size={14} />
+                  Syllabus
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="mt-2 flex items-start justify-between gap-4">
