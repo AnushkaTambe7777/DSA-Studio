@@ -146,6 +146,35 @@ body {
   animation-duration: 1.3s;
 }
 
+.tree-edge {
+  transition-property: stroke, stroke-width, stroke-opacity, stroke-dasharray;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tree-node-group,
+.tree-node,
+.tree-label,
+.tree-label-badge {
+  transition-property: fill, stroke, stroke-width, stroke-opacity, opacity;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tree-node-glow,
+.tree-node-selected {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: graph-node-pulse 1.8s ease-in-out infinite;
+}
+
+.tree-node-selected {
+  animation-duration: 1.3s;
+}
+
+.tree-edge-flow {
+  stroke-dasharray: 7 5;
+  animation: graph-edge-flow 0.8s linear infinite;
+}
+
 .graph-edge-flow {
   stroke-dasharray: 7 5;
   animation: graph-edge-flow 0.8s linear infinite;
@@ -166,13 +195,21 @@ body {
   .graph-node-group,
   .graph-node,
   .graph-label,
-  .graph-label-badge {
+  .graph-label-badge,
+  .tree-edge,
+  .tree-node-group,
+  .tree-node,
+  .tree-label,
+  .tree-label-badge {
     transition-duration: 0.01ms;
   }
 
   .graph-node-glow,
   .graph-node-selected,
-  .graph-edge-flow {
+  .graph-edge-flow,
+  .tree-node-glow,
+  .tree-node-selected,
+  .tree-edge-flow {
     animation: none;
   }
 }
