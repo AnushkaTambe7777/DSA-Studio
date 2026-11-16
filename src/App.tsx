@@ -4,6 +4,7 @@ import ArrayPage from './pages/ArrayPage';
 import LinkedListPage from './pages/LinkedListPage';
 import StacksPage from './pages/StacksPage';
 import QueuesPage from './pages/QueuesPage';
+import GraphsPage from './pages/GraphsPage';
 import MainLayout from './layout/MainLayout';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
           <Route path="/linked-lists" element={<LinkedListPage />} />
           <Route path="/stacks" element={<StacksPage />} />
           <Route path="/queues" element={<QueuesPage />} />
+          <Route path="/graphs" element={<GraphsPage />} />
         </Routes>
       </MainLayout>
     </Router>

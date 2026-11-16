@@ -6,11 +6,12 @@ import { arrayCourse, arrayLessons } from "../content/arrays/course";
 import { linkedListCourse, linkedListLessons } from "../content/linked-lists/course";
 import { stackCourse, stackLessons } from "../content/stacks/course";
 import { queueCourse, queueLessons } from "../content/queues/course";
+import { graphCourse, graphLessons } from "../content/graphs/course";
 
 type LessonLike = { id: string; number: number; title: string };
 type Accent = "blue" | "green" | "orange";
 type ModuleDef = {
-  key: "arrays" | "linked-lists" | "stacks" | "queues";
+  key: "arrays" | "linked-lists" | "stacks" | "queues" | "graphs";
   num: string;
   name: string;
   path: string;
@@ -115,6 +116,34 @@ const QueueIllustration = () => (
   </div>
 );
 
+const GraphIllustration = () => (
+  <div className="relative mt-4">
+    <svg viewBox="0 0 240 88" className="h-20 w-full" role="img" aria-label="Graph nodes and edges">
+      <g stroke="rgba(74,222,128,0.45)" strokeWidth="1.4">
+        <line x1="34" y1="48" x2="88" y2="22" />
+        <line x1="34" y1="48" x2="92" y2="66" />
+        <line x1="88" y1="22" x2="146" y2="36" />
+        <line x1="92" y1="66" x2="146" y2="36" />
+        <line x1="146" y1="36" x2="202" y2="58" />
+        <line x1="92" y1="66" x2="202" y2="58" />
+      </g>
+      {[
+        { x: 34, y: 48, label: "A", active: false },
+        { x: 88, y: 22, label: "B", active: true },
+        { x: 92, y: 66, label: "C", active: false },
+        { x: 146, y: 36, label: "D", active: true },
+        { x: 202, y: 58, label: "E", active: false },
+      ].map((node) => (
+        <g key={node.label}>
+          <circle cx={node.x} cy={node.y} r="12" fill={node.active ? "rgba(74,222,128,0.18)" : "rgba(15,23,42,0.9)"} stroke={node.active ? "rgba(74,222,128,0.8)" : "rgba(148,163,184,0.35)"} strokeWidth="1.4" />
+          <text x={node.x} y={node.y + 3.5} textAnchor="middle" className="fill-slate-200 font-mono" fontSize="9">{node.label}</text>
+        </g>
+      ))}
+    </svg>
+    <div className="mt-1 text-[9px] uppercase tracking-[0.18em] text-slate-500">vertices + weighted relationships</div>
+  </div>
+);
+
 const LinearSearchHero: React.FC = () => {
   const arr = [12, 7, 25, 3, 18, 9];
   const target = 18;
@@ -208,6 +237,7 @@ const Dashboard: React.FC = () => {
       { key: "linked-lists", num: "02", name: "Linked Lists", path: "/linked-lists", storageKey: "dsa-studio:linked-lists:completed", lessons: linkedListLessons, desc: "Nodes, pointers, dynamic connections, and classic pointer algorithms.", accent: "green", visual: <ListIllustration /> },
       { key: "stacks", num: "03", name: "Stacks", path: "/stacks", storageKey: "dsa-studio:stacks:completed", lessons: stackLessons, desc: "LIFO behavior for expressions, parsing, backtracking, and monotonic logic.", accent: "orange", visual: <StackIllustration /> },
       { key: "queues", num: "04", name: "Queues", path: "/queues", storageKey: "dsa-studio:queues:completed", lessons: queueLessons, desc: "FIFO flow, circular & priority queues, BFS, windows, and scheduling.", accent: "blue", visual: <QueueIllustration /> },
+      { key: "graphs", num: "05", name: "Graphs", path: "/graphs", storageKey: "dsa-studio:graphs:completed", lessons: graphLessons, desc: "Traversal, shortest paths, spanning trees, connectivity, and SCCs.", accent: "green", visual: <GraphIllustration /> },
     ],
     [],
   );
@@ -224,6 +254,7 @@ const Dashboard: React.FC = () => {
       ...collect(linkedListCourse, "Linked Lists", "/linked-lists"),
       ...collect(stackCourse, "Stacks", "/stacks"),
       ...collect(queueCourse, "Queues", "/queues"),
+      ...collect(graphCourse, "Graphs", "/graphs"),
     ];
   }, []);
 
@@ -356,10 +387,10 @@ const Dashboard: React.FC = () => {
                         >
                           <div className="min-w-0">
                             <p className="truncate text-sm font-medium text-slate-100 group-hover:text-white">{a.title}</p>
-                            <p className="truncate text-[11px] text-slate-500">{a.module} · {a.section.replace(/Section [A-E] — /, "").replace(/Section [A-E] �?" /, "")}</p>
+                            <p className="truncate text-[11px] text-slate-500">{a.module} · {a.section.replace(/Section [A-E] — /g, "")}</p>
                           </div>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${a.module === "Arrays" ? "border-neon-blue/30 bg-neon-blue/10 text-neon-blue" : a.module === "Linked Lists" ? "border-neon-green/30 bg-neon-green/10 text-neon-green" : a.module === "Stacks" ? "border-neon-orange/30 bg-neon-orange/10 text-neon-orange" : "border-neon-blue/30 bg-neon-blue/10 text-cyan-300"}`}>{a.module}</span>
+                            <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${a.module === "Arrays" ? "border-neon-blue/30 bg-neon-blue/10 text-neon-blue" : a.module === "Linked Lists" ? "border-neon-green/30 bg-neon-green/10 text-neon-green" : a.module === "Stacks" ? "border-neon-orange/30 bg-neon-orange/10 text-neon-orange" : a.module === "Graphs" ? "border-neon-green/30 bg-neon-green/10 text-emerald-300" : "border-neon-blue/30 bg-neon-blue/10 text-cyan-300"}`}>{a.module}</span>
                             <ArrowRight size={14} className="text-slate-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neon-blue" />
                           </div>
                         </Link>
@@ -376,7 +407,7 @@ const Dashboard: React.FC = () => {
           </div>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            {["Two Pointers", "Binary Search", "Merge Sort", "Kadane's Algorithm", "Min Stack", "Graph BFS", "Cycle Detection"].map((name) => (
+            {["Two Pointers", "Binary Search", "Merge Sort", "Kadane's Algorithm", "Min Stack", "Breadth-First Search", "Dijkstra", "Topological Sorting", "Kruskal"].map((name) => (
               <button key={name} type="button" onClick={() => { setAlgoQuery(name); setAlgoOpen(true); }} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-neon-blue/30 hover:text-white">
                 {name}
               </button>
@@ -427,7 +458,7 @@ const Dashboard: React.FC = () => {
         <div className="panel-muted rounded-3xl p-5 flex flex-col justify-center">
           <p className="text-[10px] uppercase tracking-[0.22em] text-slate-500">Lab snapshot</p>
           <p className="mt-2 text-sm leading-6 text-slate-300"><span className="text-neon-green font-semibold">{totals.lessonsCompleted}</span> of <span className="text-white font-semibold">{totals.totalLessons}</span> lessons completed across the playground.</p>
-          <div className="mt-4 grid grid-cols-4 gap-1.5">
+          <div className="mt-4 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
             {moduleStats.map((m) => (
               <div key={m.key} className="rounded-lg border border-white/8 bg-white/[0.03] p-2 text-center">
                 <div className={`text-[10px] font-semibold ${A[m.accent].text}`}>{m.percent}%</div>

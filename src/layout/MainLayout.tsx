@@ -7,11 +7,12 @@ const navItems = [
   { to: '/linked-lists', label: 'Linked Lists' },
   { to: '/stacks', label: 'Stacks' },
   { to: '/queues', label: 'Queues' },
+  { to: '/graphs', label: 'Graphs' },
 ];
 
 const MainLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
-  const isLessonView = ['/arrays', '/linked-lists', '/stacks', '/queues'].some((p) => location.pathname.startsWith(p));
+  const isLessonView = ['/arrays', '/linked-lists', '/stacks', '/queues', '/graphs'].some((p) => location.pathname.startsWith(p));
 
   return (
     <div
