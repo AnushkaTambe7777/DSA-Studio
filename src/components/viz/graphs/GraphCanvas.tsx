@@ -37,6 +37,7 @@ interface GraphCanvasProps {
   selectedEdge?: string;
   compact?: boolean;
   height?: number;
+  transitionMs?: number;
   onNodeClick?: (id: string) => void;
   onEdgeClick?: (id: string) => void;
   ariaLabel?: string;
@@ -55,6 +56,7 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
   selectedEdge,
   compact = false,
   height,
+  transitionMs = 260,
   onNodeClick,
   onEdgeClick,
   ariaLabel = 'Graph visualization',
@@ -68,6 +70,7 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
   const radius = compact ? 15 : 21;
   const fontSize = compact ? 10 : 12;
   const badgeSize = compact ? 8 : 9;
+  const transitionStyle = { transitionDuration: `${transitionMs}ms` };
 
   const pointFor = (id: string): GraphPoint | undefined => {
     const normalized = positions[id];
@@ -150,6 +153,8 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
             <g key={edge.id} onClick={() => onEdgeClick?.(edge.id)} className={onEdgeClick ? 'cursor-pointer' : undefined}>
               <path
                 d={d}
+                className="graph-edge"
+                style={transitionStyle}
                 fill="none"
                 stroke={style.stroke}
                 strokeWidth={selectedEdge === edge.id ? style.width + 1.6 : style.width}
@@ -159,16 +164,30 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
                 markerEnd={directed ? `url(#${markerId(state)})` : undefined}
               />
               {selectedEdge === edge.id && (
-                <path d={d} fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth={style.width + 6} strokeLinecap="round" />
+                <path d={d} className="graph-edge-selected" style={transitionStyle} fill="none" stroke="rgba(56,189,248,0.35)" strokeWidth={style.width + 6} strokeLinecap="round" />
               )}
               {currentEdge === edge.id && (
-                <circle cx={labelX} cy={labelY} r={compact ? 3 : 4} fill="#38bdf8">
+                <path
+                  d={d}
+                  className="graph-edge-flow"
+                  fill="none"
+                  stroke={style.stroke}
+                  strokeWidth={Math.max(2.2, style.width - 0.4)}
+                  strokeOpacity={0.95}
+                  strokeLinecap="round"
+                  pointerEvents="none"
+                />
+              )}
+              {currentEdge === edge.id && (
+                <circle cx={labelX} cy={labelY} r={compact ? 3 : 4} fill={style.stroke}>
                   <animate attributeName="opacity" values="0.35;1;0.35" dur="1.2s" repeatCount="indefinite" />
                 </circle>
               )}
               {weightText && (
                 <g>
                   <rect
+                    className="graph-label-badge"
+                    style={transitionStyle}
                     x={labelX - (compact ? 8 : 10)}
                     y={labelY - (compact ? 7 : 8)}
                     width={compact ? 16 : 20}
@@ -178,7 +197,7 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
                     stroke={style.stroke}
                     strokeOpacity={0.55}
                   />
-                  <text x={labelX} y={labelY + (compact ? 3 : 3.5)} textAnchor="middle" fontSize={badgeSize} fill={style.stroke} fontFamily="ui-monospace, monospace">
+                  <text className="graph-label" style={transitionStyle} x={labelX} y={labelY + (compact ? 3 : 3.5)} textAnchor="middle" fontSize={badgeSize} fill={style.stroke} fontFamily="ui-monospace, monospace">
                     {weightText}
                   </text>
                 </g>
@@ -209,17 +228,27 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
               aria-label={`Vertex ${node.id}`}
             >
               {(isCurrent || style.glow) && (
-                <circle cx={point.x} cy={point.y} r={radius + 7} fill={style.glow ?? 'rgba(56,189,248,0.22)'} opacity={isCurrent ? 0.55 : 0.3} filter={`url(#graph-glow-${uid})`} />
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r={radius + 7}
+                  className={isCurrent ? 'graph-node-glow' : undefined}
+                  fill={style.glow ?? (state === 'visited' ? 'rgba(74,222,128,0.28)' : 'rgba(56,189,248,0.22)')}
+                  opacity={isCurrent ? 0.55 : 0.3}
+                  filter={`url(#graph-glow-${uid})`}
+                />
               )}
-              {groupColor && <circle cx={point.x} cy={point.y} r={radius + 3.5} fill="none" stroke={groupColor} strokeOpacity={0.65} strokeWidth={1.4} />}
-              {isSelected && <circle cx={point.x} cy={point.y} r={radius + 6} fill="none" stroke="#38bdf8" strokeWidth={1.5} strokeDasharray="4 3" />}
-              <circle cx={point.x} cy={point.y} r={radius} fill={style.fill} stroke={style.stroke} strokeWidth={isCurrent ? 2.4 : 1.5} />
-              <text x={point.x} y={point.y + (compact ? 3 : 4)} textAnchor="middle" fontSize={fontSize} fontWeight={600} fill={style.text} fontFamily="ui-monospace, monospace">
+              {groupColor && <circle className="graph-node-group" style={transitionStyle} cx={point.x} cy={point.y} r={radius + 3.5} fill="none" stroke={groupColor} strokeOpacity={0.65} strokeWidth={1.4} />}
+              {isSelected && <circle className="graph-node-selected" cx={point.x} cy={point.y} r={radius + 6} fill="none" stroke="#38bdf8" strokeWidth={1.5} strokeDasharray="4 3" />}
+              <circle className="graph-node" style={transitionStyle} cx={point.x} cy={point.y} r={radius} fill={style.fill} stroke={style.stroke} strokeWidth={isCurrent ? 2.4 : 1.5} />
+              <text className="graph-label" style={transitionStyle} x={point.x} y={point.y + (compact ? 3 : 4)} textAnchor="middle" fontSize={fontSize} fontWeight={600} fill={style.text} fontFamily="ui-monospace, monospace">
                 {label}
               </text>
               {extra && (
                 <g>
                   <rect
+                    className="graph-label-badge"
+                    style={transitionStyle}
                     x={point.x - Math.max(12, extra.length * (compact ? 2.5 : 3))}
                     y={point.y + radius + (compact ? 4 : 6)}
                     width={Math.max(24, extra.length * (compact ? 5 : 6))}
@@ -229,7 +258,7 @@ const GraphCanvas: React.FC<GraphCanvasProps> = ({
                     stroke={style.stroke}
                     strokeOpacity={0.45}
                   />
-                  <text x={point.x} y={point.y + radius + (compact ? 13 : 17)} textAnchor="middle" fontSize={badgeSize} fill={style.stroke} fontFamily="ui-monospace, monospace">
+                  <text className="graph-label" style={transitionStyle} x={point.x} y={point.y + radius + (compact ? 13 : 17)} textAnchor="middle" fontSize={badgeSize} fill={style.stroke} fontFamily="ui-monospace, monospace">
                     {extra}
                   </text>
                 </g>
